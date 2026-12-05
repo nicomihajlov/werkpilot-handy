@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C2410C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkpilot">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.supabase.in wss://*.supabase.in; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Werkpilot Team</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* VOICE: Werkzeug für die Baustelle, kurze klare Worte
+   IDEA: nur was der Monteur heute braucht, mit dreckigen Händen bedienbar
+   PICTURE: große Knöpfe, eine Sache pro Bildschirm
+   COLOUR and TYPE: Werkpilot-Orange auf Weiß/Graphit, Systemschrift
+   LAYOUT: Kopfzeile oben, Inhalt, Reiter unten am Daumen */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#0F1216);--card:light-dark(#FFFFFF,#181C22);--ink:light-dark(#14181F,#ECEEF2);--muted:light-dark(#5B6270,#A3AAB8);--line:light-dark(#E3E5EA,#2A3039);--soft:light-dark(#F4F5F7,#20252D);--acc:light-dark(#C2410C,#F07B3F);--accInk:light-dark(#FFFFFF,#1A0E06);--tint:light-dark(#FFF1E8,#3A2114);--tintInk:light-dark(#9A3412,#FDBA8C);--ok:light-dark(#166534,#86EFAC);--okT:light-dark(#E7F5EC,#16301F);--bad:light-dark(#B91C1C,#FCA5A5);--badT:light-dark(#FDECEC,#3A1818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font-size:18px;display:block}header small{color:var(--muted);font-size:13px}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{border:0;background:none;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted);min-height:62px;cursor:pointer}
+nav.tabs button[aria-current=page]{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.btn{min-height:52px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
+.btn.pri{background:var(--acc);color:var(--accInk);border:0}.btn.dark{background:var(--ink);color:var(--card);border:0}.btn.sm{min-height:42px;padding:0 14px;font-size:15px}.btn.dng{color:var(--bad)}.btn.full{width:100%}
+.btn:disabled{opacity:.5}
+.big{min-height:76px;font-size:20px;border-radius:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.ctl{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;font-size:17px;font-weight:400;width:100%}
+textarea.ctl{min-height:96px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.muted{color:var(--muted)}.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:650;border-radius:8px;padding:3px 9px;background:var(--soft);color:var(--muted)}
+.t-ok{background:var(--okT);color:var(--ok)}.t-acc{background:var(--tint);color:var(--tintInk)}.t-bad{background:var(--badT);color:var(--bad)}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit;cursor:pointer}
+.item:first-child{border-top:0}
+.clock{font-size:46px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--soft);display:block}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);display:inline-block;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-size:15px;max-width:92vw;z-index:20;text-align:center}
+#banner{background:var(--tint);color:var(--tintInk);padding:10px 16px;font-size:14px;font-weight:600;text-align:center}
+canvas.sig{width:100%;height:170px;border:2px dashed var(--muted);border-radius:12px;background:#fff;touch-action:none}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;border-radius:9px;min-height:44px;background:transparent;font-weight:650;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card)}
+</style>
+</head>
+<body>
+<div id="banner" hidden></div>
+<header id="top"></header>
+<main id="main"><p class="muted"><span class="spin"></span> Wird geladen …</p></main>
+<nav class="tabs" id="tabs" hidden aria-label="Bereiche"></nav>
+<div id="toast" role="status" hidden></div>
+<script src="../vendor/supabase.js"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/wpdb.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => iso(new Date());
+const parse = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const fmt = (s) => s && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : (s || '–');
+const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const dayName = (s) => s === today() ? 'Heute' : s === addDays(today(), 1) ? 'Morgen' : WDL[parse(s).getDay()] + ', ' + fmt(s).slice(0, 6);
+const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const hm = (x) => { const [h, m] = String(x || '').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+const zMin = (z) => { let m = hm(z.ende || nowHM()) - hm(z.start); if (m < 0) m += 1440; return m; };
+const zDur = (z) => Math.max(0, zMin(z) - num(z.pause)) / 60;
+const autoPause = (min) => (min > 540 ? 45 : min > 360 ? 30 : 0);
+const hhmm = (z) => { const m = zMin(z); return Math.floor(m / 60) + ':' + pad(m % 60) + ' Std.'; };
+const h1 = (h) => String(Math.round(h * 100) / 100).replace('.', ',');
+const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+const isMine = (wer, me) => String(wer || '').toLowerCase().split(/[,&/]| und /).some((w) => same(w, me));
+const rid = () => Math.random().toString(36).slice(2, 10);
+const maps = (a) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
+const ICON = { heute: 'M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5', stempeln: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18 M12 7v5l3 2', baustellen: 'M4 18h16 M6 18v-3a6 6 0 0 1 12 0v3 M10 9V6h4v3', zeug: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z' };
+const icon = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+
+const D = { termine: [], baustellen: [], lager: [], zeiten: [], team: [] };
+const S = { auth: { step: 'laden' }, me: null, uid: null, tab: 'heute', bau: null, bauTab: 'tagebuch', form: null, busy: false, ad: { email: '', pw: '', code: new URLSearchParams(location.search).get('code') || '' }, zb: '', wq: '', confirm: null };
+let db = null, pending = false;
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3800); }
+function banner(m) { const b = $('banner'); b.textContent = m || ''; b.hidden = !m; }
+async function W(fn, ok) { try { await fn(); if (ok) toast(ok); return true; } catch (e) { toast(WP.fehlerText(e)); return false; } }
+const col = (c) => db.collection(c);
+
+/* ---------- Offline: Stempelzeiten zwischenspeichern ---------- */
+const QK = 'wp_queue';
+const queue = () => { try { return JSON.parse(localStorage.getItem(QK) || '[]'); } catch (e) { return []; } };
+const saveQueue = (q) => { try { localStorage.setItem(QK, JSON.stringify(q)); } catch (e) {} };
+async function zeitSet(id, data) {
+  try { await col('zeiten').doc(id).set(data); return true; }
+  catch (e) {
+    if (e.code !== 'network' && navigator.onLine !== false) { toast(WP.fehlerText(e)); return false; }
+    saveQueue(queue().filter((x) => x.id !== id).concat([{ id, data }]));
+    const i = D.zeiten.findIndex((z) => z.id === id); if (i >= 0) D.zeiten[i] = { id, ...data }; else D.zeiten.push({ id, ...data });
+    toast('Kein Netz: gespeichert auf dem Handy, wird automatisch übertragen.'); render(); return true;
+  }
+}
+async function flush() { const q = queue(); if (!q.length || !db) return; const rest = []; for (const x of q) { try { await col('zeiten').doc(x.id).set(x.data); } catch (e) { rest.push(x); } } saveQueue(rest); if (!rest.length) toast('Gespeicherte Zeiten übertragen.'); }
+window.addEventListener('online', flush);
+
+/* ---------- Ansicht ---------- */
+function render(force) {
+  if (S.form && !force) { pending = true; return; }
+  pending = false;
+  const top = $('top'), tabs = $('tabs');
+  if (S.auth) { tabs.hidden = true; top.innerHTML = `<div class="row" style="gap:10px"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#C2410C"/><path d="M9 21l4-10 3 7 3-5 4 8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Werkpilot Team</b></div>`; $('main').innerHTML = vAuth(); return; }
+  top.innerHTML = `<div><b>${esc(S.me.name)}</b><small>${esc(S.me.firma)}</small></div><button class="btn sm" data-a="menu" aria-label="Menü">Menü</button>`;
+  tabs.hidden = false;
+  tabs.innerHTML = [['heute', 'Heute'], ['stempeln', 'Stempeln'], ['baustellen', 'Baustellen'], ['zeug', 'Mein Zeug']].map(([k, l]) => `<button data-a="tab" data-t="${k}"${S.tab === k ? ' aria-current="page"' : ''}>${icon(k)}${l}${k === 'stempeln' && running() ? ' ●' : ''}</button>`).join('');
+  $('main').innerHTML = S.menu ? vMenu() : { heute: vHeute, stempeln: vStempeln, baustellen: vBaustellen, zeug: vZeug }[S.tab]();
+  afterRender();
+}
+const running = () => D.zeiten.find((z) => z.laeuft && z.uid === S.uid);
+const myTermine = () => D.termine.filter((t) => isMine(t.wer, S.me.name) && t.datum >= today()).sort((a, b) => (a.datum + (a.zeit || '')).localeCompare(b.datum + (b.zeit || '')));
+const actBau = () => D.baustellen.filter((b) => b.status !== 'fertig').sort((a, b) => String(a.name).localeCompare(String(b.name), 'de'));
+const bauByName = (n) => D.baustellen.find((b) => b.name === n);
+
+function vAuth() {
+  const A = S.auth, d = S.ad, err = A.err ? `<p class="small" style="color:var(--bad);margin:0" role="alert">${esc(A.err)}</p>` : '', info = A.info ? `<p class="small" style="color:var(--ok);margin:0" role="status">${esc(A.info)}</p>` : '';
+  if (A.step === 'laden') return '<p class="muted"><span class="spin"></span> Wird geladen …</p>';
+  if (A.step === 'config') return '<div class="card"><h1 style="font-size:22px">Noch nicht eingerichtet</h1><p class="muted" style="margin:0">Die Verbindung zum Server fehlt. Bitte beim Chef melden.</p></div>';
+  if (A.step === 'code') return `<div class="card"><h1 style="font-size:24px">Einladungscode</h1><p class="muted" style="margin:0">Den Code hat dir dein Chef geschickt. Er verbindet dein Konto mit deinem Betrieb.</p><label class="f">Code<input class="ctl" data-au="code" value="${esc(d.code)}" autocapitalize="characters" autocomplete="one-time-code" style="font-size:24px;letter-spacing:.15em;text-transform:uppercase" placeholder="z. B. K7M2P9QX"></label>${err}<button class="btn pri full" data-a="authCode"${S.busy ? ' disabled' : ''}>${S.busy ? '<span class="spin"></span>' : 'Verbinden'}</button><button class="btn full" data-a="logout">Mit anderem Konto anmelden</button></div>`;
+  const reg = A.mode === 'signup';
+  return `<div class="card"><h1 style="font-size:24px">${reg ? 'Konto erstellen' : 'Anmelden'}</h1><p class="muted" style="margin:0">${reg ? 'Mit deiner E-Mail und einem Passwort. Danach gibst du den Einladungscode ein.' : 'Mit dem Konto, das du beim ersten Mal erstellt hast.'}</p><form data-a="authForm" style="display:flex;flex-direction:column;gap:14px"><label class="f">E-Mail<input class="ctl" type="email" inputmode="email" data-au="email" value="${esc(d.email)}" autocomplete="email" required></label><label class="f">Passwort${reg ? ' (mindestens 8 Zeichen)' : ''}<input class="ctl" type="password" data-au="pw" value="${esc(d.pw)}" autocomplete="${reg ? 'new-password' : 'current-password'}" required></label>${err}${info}<button class="btn pri full" type="submit"${S.busy ? ' disabled' : ''}>${S.busy ? '<span class="spin"></span>' : reg ? 'Konto erstellen' : 'Anmelden'}</button></form><button class="btn full" data-a="authMode">${reg ? 'Ich habe schon ein Konto' : 'Neu hier? Konto erstellen'}</button>${reg ? '' : '<button class="btn sm" style="align-self:center;border:0" data-a="authReset">Passwort vergessen?</button>'}</div>${S.ad.code ? `<p class="small muted" style="text-align:center;margin:0">Einladungscode erkannt: <strong>${esc(S.ad.code)}</strong></p>` : ''}`;
+}
+function vMenu() {
+  return `<div class="card"><h2 style="font-size:20px">Menü</h2><div class="small muted">${esc(S.me.name)} · ${esc(S.me.firma)}${S.email ? '<br>' + esc(S.email) : ''}</div>
+<div class="small">So legst du die App auf den Startbildschirm: <strong>iPhone</strong>: in Safari auf Teilen, dann „Zum Home-Bildschirm“. <strong>Android</strong>: in Chrome auf das Menü (⋮), dann „App installieren“.</div>
+<div class="row" style="gap:8px"><button class="btn${wpTheme() === 'dark' ? ' pri' : ''}" style="flex:1" data-a="theme" data-t="dark">Dunkel</button><button class="btn${wpTheme() === 'light' ? ' pri' : ''}" style="flex:1" data-a="theme" data-t="light">Hell</button></div><button class="btn full" data-a="reload">Neu laden</button><button class="btn full dng" data-a="logout">Abmelden</button><button class="btn full" data-a="menu">Zurück</button></div>`;
+}
+function stampCard(compact) {
+  const r = running(), act = actBau();
+  if (r) return `<div class="card" style="border:2px solid var(--ok)"><div class="row sp"><span class="tag t-ok">Eingestempelt</span><span class="small muted">seit ${esc(r.start)} Uhr</span></div><div class="clock" id="clock">${hhmm(r)}</div>${r.baustelle ? `<div class="small">Baustelle: <strong>${esc(r.baustelle)}</strong></div>` : ''}<button class="btn dark big full" data-a="stampOut">Ausstempeln</button></div>`;
+  return `<div class="card"><div class="row sp"><span class="tag">Nicht eingestempelt</span><span class="small muted">${nowHM()} Uhr</span></div>${compact ? '' : `<label class="f">Baustelle<select class="ctl" data-zb="1"><option value="">ohne Baustelle</option>${act.map((b) => `<option${S.zb === b.name ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>`}<button class="btn pri big full" data-a="stampIn">Einstempeln</button></div>`;
+}
+function vHeute() {
+  const T = myTermine(), td = T.filter((t) => t.datum === today()), next = T.filter((t) => t.datum > today() && t.datum <= addDays(today(), 7));
+  const h = new Date().getHours(), gruss = h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend';
+  const term = (t) => { const b = t.baustelle && bauByName(t.baustelle); return `<div class="item" style="cursor:default;align-items:flex-start"><span style="flex:1"><strong>${t.zeit ? esc(t.zeit) + ' Uhr · ' : ''}${esc(t.titel)}</strong>${t.ort ? `<br><span class="small muted">${esc(t.ort)}</span>` : ''}</span><span class="row" style="flex-direction:column;align-items:flex-end;gap:6px">${t.ort ? `<a class="btn sm" href="${maps(t.ort)}" target="_blank" rel="noopener">Route</a>` : ''}${b ? `<button class="btn sm" data-a="openBau" data-id="${esc(b.id)}">Baustelle</button>` : ''}</span></div>`; };
+  return `<h1 style="font-size:26px">${gruss}, ${esc(S.me.name.split(' ')[0])}</h1>${stampCard(true)}
+<section class="card"><h2 style="font-size:19px">Heute</h2>${td.length ? td.map(term).join('') : '<p class="muted" style="margin:0">Heute keine Termine für dich.</p>'}</section>
+${next.length ? `<section class="card"><h2 style="font-size:19px">Nächste Tage</h2>${[...new Set(next.map((t) => t.datum))].map((dt) => `<div class="small" style="font-weight:700;color:var(--muted);margin-top:4px">${dayName(dt)}</div>${next.filter((t) => t.datum === dt).map(term).join('')}`).join('')}</section>` : ''}`;
+}
+function vStempeln() {
+  const mine = D.zeiten.filter((z) => z.uid === S.uid && !z.laeuft).sort((a, b) => (b.datum + b.start).localeCompare(a.datum + a.start));
+  const ws = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); })();
+  const week = mine.filter((z) => z.datum >= ws).reduce((a, z) => a + zDur(z), 0), tdy = mine.filter((z) => z.datum === today()).reduce((a, z) => a + zDur(z), 0);
+  const q = queue().length;
+  return `<h1 style="font-size:26px">Stempeluhr</h1>${stampCard(false)}
+<div class="row"><div class="card" style="flex:1"><span class="small muted">Heute</span><strong style="font-size:24px">${h1(tdy)} Std.</strong></div><div class="card" style="flex:1"><span class="small muted">Diese Woche</span><strong style="font-size:24px">${h1(week)} Std.</strong></div></div>
+${q ? `<div class="card" style="background:var(--tint);color:var(--tintInk)">${q} Eintrag/Einträge warten auf Netz und werden automatisch übertragen.</div>` : ''}
+<section class="card"><h2 style="font-size:19px">Letzte Einträge</h2>${mine.length ? mine.slice(0, 12).map((z) => `<div class="item" style="cursor:default"><span><strong>${dayName(z.datum)}</strong><br><span class="small muted">${esc(z.start)}–${esc(z.ende)} Uhr${num(z.pause) ? ', ' + num(z.pause) + ' Min. Pause' : ''}${z.baustelle ? ' · ' + esc(z.baustelle) : ''}</span></span><strong>${h1(zDur(z))} Std.</strong></div>`).join('') : '<p class="muted" style="margin:0">Noch keine Zeiten.</p>'}</section>
+<p class="small muted" style="margin:0">Pausen werden nach Arbeitszeitgesetz automatisch abgezogen (ab 6 Std. 30 Min., ab 9 Std. 45 Min.). Korrekturen macht das Büro.</p>`;
+}
+function vBaustellen() {
+  if (S.bau) { const b = D.baustellen.find((x) => x.id === S.bau); if (b) return vBau(b); S.bau = null; }
+  const act = actBau(), mineNames = new Set(myTermine().map((t) => t.baustelle).filter(Boolean)), list = [...act.filter((b) => mineNames.has(b.name)), ...act.filter((b) => !mineNames.has(b.name))];
+  return `<h1 style="font-size:26px">Baustellen</h1><section class="card">${list.length ? list.map((b) => `<button class="item" data-a="openBau" data-id="${esc(b.id)}"><span><strong>${esc(b.name)}</strong><br><span class="small muted">${esc(b.adresse || b.kunde || '')}</span></span>${mineNames.has(b.name) ? '<span class="tag t-acc">Deine</span>' : '<span class="small muted">›</span>'}</button>`).join('') : '<p class="muted" style="margin:0">Keine aktiven Baustellen.</p>'}</section>`;
+}
+function vBau(b) {
+  const f = S.form, t = S.bauTab, ein = [...(b.eintraege || [])].sort((x, y) => String(y.datum).localeCompare(String(x.datum))), fotos = [...(b.fotos || [])].reverse(), A = b.abnahme;
+  let body = '';
+  if (t === 'tagebuch') body = `<section class="card"><h2 style="font-size:19px">Eintrag für heute</h2><label class="f">Was wurde gemacht?<textarea class="ctl" data-f="text" placeholder="z. B. Leitungen im Flur verlegt, 3 Dosen gesetzt">${esc(f && f.type === 'ein' ? f.d.text : '')}</textarea></label><label class="f">Material verbraucht<input class="ctl" data-f="material" value="${esc(f && f.type === 'ein' ? f.d.material : '')}" placeholder="z. B. 20 m NYM-J 3x1,5, 4 UP-Dosen"></label><label class="f">Stunden (nur wenn du nicht gestempelt hast)<input class="ctl" inputmode="decimal" data-f="stunden" value="${esc(f && f.type === 'ein' ? f.d.stunden : '')}" placeholder="leer lassen"></label><button class="btn pri full" data-a="saveEin"${S.busy ? ' disabled' : ''}>Eintrag speichern</button></section>
+<section class="card"><h2 style="font-size:19px">Bautagebuch</h2>${ein.length ? ein.slice(0, 20).map((e) => `<div class="item" style="cursor:default;align-items:flex-start"><span><span class="small muted">${fmt(e.datum)} · ${esc(e.wer)}${num(e.stunden) ? ' · ' + h1(num(e.stunden)) + ' Std.' : ''}</span><br>${esc(e.text)}${e.material ? `<br><span class="small muted">Material: ${esc(e.material)}</span>` : ''}</span></div>`).join('') : '<p class="muted" style="margin:0">Noch keine Einträge.</p>'}</section>`;
+  if (t === 'fotos') body = `<section class="card"><h2 style="font-size:19px">Fotos aufnehmen</h2><label class="f">Beschreibung (optional)<input class="ctl" data-fc="1" value="${esc(S.fcap || '')}" placeholder="z. B. Vorher Zählerschrank, Schaden Wand"></label><label class="btn pri big full" style="cursor:pointer">${S.busy ? '<span class="spin"></span> Wird hochgeladen …' : 'Kamera öffnen'}<input type="file" accept="image/*" capture="environment" hidden data-a="foto" ${S.busy ? 'disabled' : ''}></label><label class="btn full" style="cursor:pointer">Aus Galerie wählen<input type="file" accept="image/*" multiple hidden data-a="foto" ${S.busy ? 'disabled' : ''}></label></section>
+<section class="card"><h2 style="font-size:19px">Fotos (${fotos.length})</h2>${fotos.length ? `<div class="grid">${fotos.slice(0, 60).map((p) => `<button style="border:0;padding:0;background:none" data-a="fotoOpen" data-p="${esc(p.path)}"><img data-foto="${esc(p.path)}" alt="${esc(p.text || 'Foto vom ' + fmt(p.datum))}"></button>`).join('')}</div>` : '<p class="muted" style="margin:0">Noch keine Fotos.</p>'}</section>`;
+  if (t === 'abnahme') {
+    if (f && f.type === 'abn') { const d = f.d; body = `<section class="card"><h2 style="font-size:19px">Abnahme mit dem Kunden</h2><label class="f">Auftraggeber<input class="ctl" data-f="kunde" value="${esc(d.kunde)}"></label><label class="f">Abgenommene Leistung<textarea class="ctl" data-f="leistung">${esc(d.leistung)}</textarea></label><div class="seg" role="group" aria-label="Ergebnis">${[['erfolgt', 'Ohne Mängel'], ['vorbehalt', 'Mit Mängeln'], ['verweigert', 'Verweigert']].map(([v, l]) => `<button data-a="abnErg" data-v="${v}" aria-pressed="${d.ergebnis === v}">${l}</button>`).join('')}</div>${d.ergebnis !== 'erfolgt' ? `<label class="f">Mängel (einer pro Zeile)<textarea class="ctl" data-f="maengel">${esc(d.maengel)}</textarea></label>` : ''}
+<label class="f">Name Kunde<input class="ctl" data-f="nameK" value="${esc(d.nameK)}"></label><div><canvas class="sig" data-sig="sigK" aria-label="Unterschrift Kunde"></canvas><div class="row sp"><span class="small muted">Kunde unterschreibt hier</span><button class="btn sm" data-a="sigClear" data-k="sigK">Löschen</button></div></div>
+<label class="f">Dein Name<input class="ctl" data-f="nameF" value="${esc(d.nameF)}"></label><div><canvas class="sig" data-sig="sigF" aria-label="Deine Unterschrift"></canvas><div class="row sp"><span class="small muted">Du unterschreibst hier</span><button class="btn sm" data-a="sigClear" data-k="sigF">Löschen</button></div></div>
+<button class="btn pri big full" data-a="saveAbn"${S.busy ? ' disabled' : ''}>Abnahme speichern</button><button class="btn full" data-a="cancel">Abbrechen</button><p class="small muted" style="margin:0">Das Büro bekommt das Protokoll sofort und kann es dem Kunden als PDF schicken.</p></section>`; }
+    else body = `<section class="card">${A ? `<h2 style="font-size:19px">Abnahme am ${fmt(A.datum)}</h2><div>${{ erfolgt: '<span class="tag t-ok">Ohne Mängel abgenommen</span>', vorbehalt: '<span class="tag t-acc">Mit Mängeln abgenommen</span>', verweigert: '<span class="tag t-bad">Verweigert</span>' }[A.ergebnis] || ''}</div>${A.maengel ? `<div class="small" style="white-space:pre-line">${esc(A.maengel)}</div>` : ''}<button class="btn full" data-a="abnStart">Neu erfassen</button>` : `<h2 style="font-size:19px">Abnahme</h2><p class="muted" style="margin:0">Wenn die Arbeit fertig ist: Kunde prüft, ihr notiert Mängel, beide unterschreiben auf dem Handy.</p><button class="btn pri big full" data-a="abnStart">Abnahme starten</button>`}</section>`;
+  }
+  return `<div class="row"><button class="btn sm" data-a="bauBack">‹ Alle Baustellen</button></div><section class="card"><h1 style="font-size:23px">${esc(b.name)}</h1>${b.kunde ? `<div class="small muted">${esc(b.kunde)}</div>` : ''}${b.adresse ? `<a class="btn full" href="${maps(b.adresse)}" target="_blank" rel="noopener">Route: ${esc(b.adresse)}</a>` : ''}</section>
+<div class="seg" role="tablist">${[['tagebuch', 'Tagebuch'], ['fotos', 'Fotos'], ['abnahme', 'Abnahme']].map(([k, l]) => `<button role="tab" data-a="bauTab" data-t="${k}" aria-pressed="${t === k}" aria-selected="${t === k}">${l}</button>`).join('')}</div>${body}`;
+}
+function vZeug() {
+  const me = S.me.name, cars = D.lager.filter((x) => x.typ === 'fahrzeug' && same(x.wer, me)), tools = D.lager.filter((x) => x.typ === 'werkzeug' && same(x.wer, me)), t = today();
+  const q = S.wq.trim().toLowerCase(), avail = D.lager.filter((x) => x.typ === 'werkzeug' && !same(x.wer, me) && (!q || [x.name, x.inv, x.sn].some((v) => String(v || '').toLowerCase().includes(q)))).sort((a, b) => String(a.name).localeCompare(String(b.name), 'de'));
+  const due = (d, l) => d ? `<span class="small" style="font-weight:650;color:${d < t ? 'var(--bad)' : d <= addDays(t, 30) ? 'var(--tintInk)' : 'var(--muted)'}">${l} ${fmt(d)}${d < t ? ' (überfällig)' : ''}</span>` : '';
+  return `<h1 style="font-size:26px">Mein Zeug</h1>
+<section class="card"><h2 style="font-size:19px">Firmenwagen</h2>${cars.length ? cars.map((c) => `<div class="item" style="cursor:default;align-items:flex-start"><span><strong style="font-size:19px">${esc(c.kennzeichen || '')}</strong> ${esc(c.name)}<br>${due(c.tuev, 'HU')} ${due(c.service, '· Service')}</span></div>`).join('') : '<p class="muted" style="margin:0">Dir ist kein Firmenwagen zugeteilt.</p>'}</section>
+<section class="card"><h2 style="font-size:19px">Mein Werkzeug (${tools.length})</h2>${tools.length ? tools.map((x) => `<div class="item" style="cursor:default"><span><strong>${esc(x.name)}</strong>${x.inv ? ` <span class="tag">${esc(x.inv)}</span>` : ''}<br>${due(x.pruefung, 'Prüfung') || '<span class="small muted">' + esc([x.hersteller, x.sn ? 'SN ' + x.sn : ''].filter(Boolean).join(' · ')) + '</span>'}</span><button class="btn sm" data-a="toolBack" data-id="${esc(x.id)}">Abgeben</button></div>`).join('') : '<p class="muted" style="margin:0">Du hast gerade kein Werkzeug ausgeliehen.</p>'}</section>
+<section class="card"><h2 style="font-size:19px">Werkzeug mitnehmen</h2><input class="ctl" data-wq="1" value="${esc(S.wq)}" placeholder="Suchen, z. B. Bohrhammer" aria-label="Werkzeug suchen"><div id="avail">${availRows(avail)}</div></section>`;
+}
+function availRows(avail) { return avail.length ? avail.slice(0, 25).map((x) => `<div class="item" style="cursor:default"><span><strong>${esc(x.name)}</strong>${x.inv ? ` <span class="tag">${esc(x.inv)}</span>` : ''}<br><span class="small muted">${esc(x.wer ? 'bei ' + x.wer : x.ort || 'Lager')}</span></span><button class="btn sm" data-a="toolTake" data-id="${esc(x.id)}">Nehmen</button></div>`).join('') : '<p class="muted" style="margin:0">Nichts gefunden.</p>'; }
+function afterRender() {
+  document.querySelectorAll('img[data-foto]:not([src])').forEach((img) => WP.fotoUrl(img.dataset.foto).then((u) => { img.src = u; }).catch(() => {}));
+  document.querySelectorAll('canvas[data-sig]').forEach((cv) => {
+    const k = cv.dataset.sig, ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
+    const w = Math.max(260, cv.getBoundingClientRect().width || 340), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(170 * dpr); ctx.scale(dpr, dpr); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+    const src = S.form && S.form.d && S.form.d[k]; if (src) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, w, 170); im.src = src; }
+    let on = false; const pt = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.onpointerdown = (e) => { on = true; try { cv.setPointerCapture(e.pointerId); } catch (x) {} const [x, y] = pt(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); };
+    cv.onpointermove = (e) => { if (!on) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); };
+    cv.onpointerup = cv.onpointercancel = () => { if (!on) return; on = false; if (S.form && S.form.d) S.form.d[k] = cv.toDataURL('image/png'); };
+  });
+  clearInterval(afterRender.t); if (running()) afterRender.t = setInterval(() => { const c = $('clock'), r = running(); if (c && r) c.textContent = hhmm(r); }, 20000);
+}
+function shrink(file) {
+  return new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob((b) => b ? res(b) : rej(new Error('x')), 'image/jpeg', 0.82); }; img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('x')); }; img.src = u; });
+}
+const bauUpdate = async (b, patch, ok) => W(() => col('baustellen').doc(b.id).update(patch), ok);
+
+/* ---------- Aktionen ---------- */
+async function act(a, el) {
+  const id = el.dataset.id;
+  switch (a) {
+    case 'authMode': S.auth = { step: 'login', mode: S.auth.mode === 'signup' ? 'login' : 'signup' }; render(true); break;
+    case 'authForm': {
+      const d = S.ad, reg = S.auth.mode === 'signup';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) { S.auth.err = 'Bitte eine gültige E-Mail-Adresse eingeben.'; render(true); return; }
+      if (reg && d.pw.length < 8) { S.auth.err = 'Das Passwort muss mindestens 8 Zeichen haben.'; render(true); return; }
+      S.busy = true; S.auth.err = ''; render(true);
+      try { const ses = reg ? await WP.signUp(d.email.trim(), d.pw) : await WP.signIn(d.email.trim(), d.pw); S.busy = false; if (!ses) { S.auth = { step: 'login', mode: 'login', info: 'Wir haben dir eine E-Mail geschickt. Bitte den Link darin antippen und dich dann hier anmelden.' }; render(true); return; } d.pw = ''; await boot(); }
+      catch (e) { S.busy = false; S.auth.err = WP.fehlerText(e); render(true); }
+      break;
+    }
+    case 'authReset': { const em = S.ad.email.trim(); if (!em) { S.auth.err = 'Bitte zuerst deine E-Mail eintragen.'; render(true); return; } try { await WP.resetPassword(em); S.auth.info = 'E-Mail zum Zurücksetzen ist unterwegs.'; S.auth.err = ''; } catch (e) { S.auth.err = WP.fehlerText(e); } render(true); break; }
+    case 'authCode': { if (!S.ad.code.trim()) { S.auth.err = 'Bitte den Code eingeben.'; render(true); return; } S.busy = true; render(true); try { const r = await WP.annehmen(S.ad.code); S.busy = false; toast('Willkommen bei ' + r.firma + '!'); history.replaceState(null, '', location.pathname); await boot(); } catch (e) { S.busy = false; S.auth.err = WP.fehlerText(e); render(true); } break; }
+    case 'logout': await WP.signOut(); location.replace(location.pathname); break;
+    case 'theme': wpTheme(el.dataset.t); render(); break;
+    case 'reload': location.reload(); break;
+    case 'menu': S.menu = !S.menu; render(true); break;
+    case 'tab': S.tab = el.dataset.t; S.menu = false; S.form = null; if (S.tab !== 'baustellen') S.bau = null; render(true); window.scrollTo(0, 0); break;
+    case 'cancel': S.form = null; render(true); break;
+    case 'stampIn': {
+      if (running()) return; const zid = rid() + rid();
+      if (await zeitSet(zid, { uid: S.uid, wer: S.me.name, datum: today(), start: nowHM(), ende: '', pause: 0, baustelle: S.zb || '', notiz: '', laeuft: true, quelle: 'Handy', createdAt: new Date().toISOString() })) toast('Eingestempelt um ' + nowHM() + ' Uhr.');
+      break;
+    }
+    case 'stampOut': {
+      const r = running(); if (!r) return; const z = { ...r, ende: nowHM(), laeuft: false }; z.pause = autoPause(zMin(z)); const zid = z.id; delete z.id;
+      if (!(await zeitSet(zid, z))) return;
+      const b = z.baustelle && bauByName(z.baustelle);
+      if (b) await bauUpdate(b, { eintraege: [...(b.eintraege || []).filter((e) => e.zeitId !== zid), { id: rid(), datum: z.datum, wer: z.wer, stunden: Math.round(zDur(z) * 100) / 100, text: 'Arbeitszeit laut Stempeluhr ' + z.start + '–' + z.ende + ' Uhr', material: '', zeitId: zid }].slice(-400) });
+      toast('Ausgestempelt: ' + h1(zDur(z)) + ' Std.' + (z.pause ? ' (' + z.pause + ' Min. Pause abgezogen)' : '')); break;
+    }
+    case 'openBau': S.tab = 'baustellen'; S.bau = id; S.bauTab = 'tagebuch'; S.form = null; render(true); window.scrollTo(0, 0); break;
+    case 'bauBack': S.bau = null; S.form = null; render(true); break;
+    case 'bauTab': S.bauTab = el.dataset.t; S.form = null; render(true); break;
+    case 'saveEin': {
+      const b = D.baustellen.find((x) => x.id === S.bau), d = (S.form && S.form.type === 'ein') ? S.form.d : {};
+      if (!String(d.text || '').trim() && !String(d.material || '').trim()) { toast('Bitte eintragen, was gemacht wurde.'); return; }
+      S.busy = true; render(true);
+      const ok = await bauUpdate(b, { eintraege: [...(b.eintraege || []), { id: rid(), datum: today(), wer: S.me.name, stunden: num(d.stunden), text: String(d.text || '').trim() || 'Material', material: String(d.material || '').trim(), quelle: 'Handy' }].slice(-400) }, 'Eintrag gespeichert.');
+      S.busy = false; if (ok) S.form = null; render(true); break;
+    }
+    case 'fotoOpen': try { window.open(await WP.fotoUrl(el.dataset.p), '_blank', 'noopener'); } catch (e) { toast('Foto konnte nicht geöffnet werden.'); } break;
+    case 'abnStart': { const b = D.baustellen.find((x) => x.id === S.bau); S.form = { type: 'abn', d: { datum: today(), kunde: b.kunde || '', ort: b.adresse || '', leistung: b.name || '', ergebnis: 'erfolgt', maengel: '', frist: '', nameK: b.kunde || '', nameF: S.me.name, sigK: '', sigF: '' } }; render(true); break; }
+    case 'abnErg': S.form.d.ergebnis = el.dataset.v; render(true); break;
+    case 'sigClear': { const k = el.dataset.k; if (S.form) S.form.d[k] = ''; const cv = document.querySelector(`canvas[data-sig="${k}"]`), ctx = cv && cv.getContext && cv.getContext('2d'); if (ctx) ctx.clearRect(0, 0, cv.width, cv.height); break; }
+    case 'saveAbn': {
+      const b = D.baustellen.find((x) => x.id === S.bau), d = { ...S.form.d, am: new Date().toISOString(), von: S.me.name };
+      if (!d.sigK) { toast('Bitte zuerst den Kunden unterschreiben lassen.'); return; }
+      if (d.ergebnis === 'erfolgt') d.maengel = '';
+      S.busy = true; render(true);
+      const ok = await bauUpdate(b, d.ergebnis !== 'verweigert' ? { abnahme: d, status: 'fertig' } : { abnahme: d }, 'Abnahme gespeichert. Das Büro hat das Protokoll.');
+      S.busy = false; if (ok) S.form = null; render(true); break;
+    }
+    case 'toolBack': await W(() => col('lager').doc(id).update({ ort: 'Lager', wer: '' }), 'Werkzeug abgegeben. Bitte ins Lager bringen.'); break;
+    case 'toolTake': await W(() => col('lager').doc(id).update({ ort: 'Bei ' + S.me.name, wer: S.me.name }), 'Werkzeug ist jetzt bei dir.'); break;
+  }
+}
+document.addEventListener('click', (e) => { const el = e.target.closest('[data-a]'); if (!el || el.tagName === 'INPUT' || el.tagName === 'FORM' || el.tagName === 'LABEL') return; e.preventDefault(); act(el.dataset.a, el); });
+document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.dataset.a === 'authForm') act('authForm', e.target); });
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.dataset.au) { S.ad[el.dataset.au] = el.value; return; }
+  if (el.dataset.wq) { S.wq = el.value; const me = S.me.name, q = S.wq.trim().toLowerCase(); $('avail').innerHTML = availRows(D.lager.filter((x) => x.typ === 'werkzeug' && !same(x.wer, me) && (!q || [x.name, x.inv, x.sn].some((v) => String(v || '').toLowerCase().includes(q))))); return; }
+  if (el.dataset.fc) { S.fcap = el.value; return; }
+  if (el.dataset.f) { if (!S.form) S.form = { type: S.bauTab === 'tagebuch' ? 'ein' : 'x', d: {} }; S.form.d[el.dataset.f] = el.value; }
+});
+document.addEventListener('change', async (e) => {
+  const el = e.target;
+  if (el.dataset.zb) { S.zb = el.value; return; }
+  if (el.dataset.a === 'foto') {
+    const b = D.baustellen.find((x) => x.id === S.bau), files = Array.from(el.files || []).slice(0, 10); if (!b || !files.length) return;
+    S.busy = true; render(true); const neu = [];
+    for (const f of files) { try { const bl = await shrink(f); const path = await WP.uploadFoto(bl, 'baustellen/' + b.id + '/' + Date.now() + '-' + rid() + '.jpg'); neu.push({ path, datum: today(), wer: S.me.name, text: S.fcap || '' }); } catch (x) { toast(x.message === 'x' ? 'Ein Foto konnte nicht gelesen werden.' : WP.fehlerText(x)); } }
+    if (neu.length) { const cur = D.baustellen.find((x) => x.id === b.id) || b; await bauUpdate(cur, { fotos: [...(cur.fotos || []), ...neu].slice(-300) }, neu.length === 1 ? 'Foto gespeichert.' : neu.length + ' Fotos gespeichert.'); S.fcap = ''; }
+    S.busy = false; render(true);
+  }
+});
+
+/* ---------- Start ---------- */
+async function boot() {
+  if (!WP.ready) { S.auth = { step: 'config' }; render(true); return; }
+  let ses = null; try { ses = await WP.session(); } catch (e) {}
+  if (!ses) { S.auth = { step: 'login', mode: S.ad.code ? 'signup' : 'login' }; render(true); return; }
+  S.uid = ses.user.id; S.email = ses.user.email;
+  let p = null; try { p = await WP.profil(); } catch (e) { S.auth = { step: 'login', mode: 'login', err: WP.fehlerText(e) }; render(true); return; }
+  if (!p) { S.auth = { step: 'code' }; render(true); return; }
+  S.me = p; S.auth = null; WP.start(p.firma_id); db = WP.db;
+  const fail = (e) => banner(e && e.code === 'network' ? 'Kein Netz. Stempeln geht trotzdem, es wird später übertragen.' : 'Daten konnten nicht geladen werden.');
+  ['termine', 'baustellen', 'lager', 'zeiten', 'team'].forEach((c) => db.collection(c).onSnapshot((sn) => { D[c] = sn.docs.map((x) => ({ id: x.id, ...x.data() })); banner(''); render(); }, fail));
+  flush(); render(true);
+}
+window.addEventListener('offline', () => banner('Kein Netz. Stempeln geht trotzdem, es wird später übertragen.'));
+window.addEventListener('online', () => banner(''));
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+render(true);
+boot();
+}
+</script>
+</body>
+</html>

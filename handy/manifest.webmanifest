@@ -1,0 +1,16 @@
+{
+  "name": "Werkpilot Team",
+  "short_name": "Werkpilot",
+  "description": "Termine, Baustellen, Stempeluhr und Werkzeug für Mitarbeiter",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F5F7",
+  "theme_color": "#C2410C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
