@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0F1216"><title>Werkpilot App herunterladen</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0F1216;color:#ECEEF2;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 18px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}.brand b{font-size:24px}
+.card{background:#181C22;border:1px solid #2A3039;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font-size:20px}p,ol{margin:0;color:#A3AAB8}ol{padding-left:22px}li{margin:4px 0}strong{color:#ECEEF2}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;background:#F07B3F;color:#1A0E06;font-weight:700;text-decoration:none;font-size:18px}
+.btn.sec{background:transparent;border:1px solid #2A3039;color:#ECEEF2}
+</style></head><body><main>
+<div class="brand"><svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#C2410C"/><path d="M9 21l4-10 3 7 3-5 4 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Werkpilot</b><br><span style="color:#A3AAB8">App für dein Team</span></div></div>
+<section class="card" id="android"><h2>Android</h2>
+<a class="btn" href="Werkpilot.apk" download>App herunterladen (1 MB)</a>
+<ol><li>Auf <strong>„App herunterladen“</strong> tippen.</li><li>Die Datei öffnen. Fragt das Handy nach Erlaubnis: <strong>„Einstellungen“</strong> → <strong>„Aus dieser Quelle zulassen“</strong>.</li><li><strong>„Installieren“</strong> tippen. Fertig, Werkpilot ist bei deinen Apps.</li></ol>
+<p>Google Play kann kurz warnen, weil die App nicht aus dem Play Store kommt. Dann auf „Trotzdem installieren“ tippen.</p></section>
+<section class="card" id="iphone"><h2>iPhone</h2>
+<ol><li>Diese Seite in <strong>Safari</strong> öffnen.</li><li>Unten auf <strong>Teilen</strong> tippen (Quadrat mit Pfeil nach oben).</li><li><strong>„Zum Home-Bildschirm“</strong> → <strong>„Hinzufügen“</strong>.</li></ol>
+<a class="btn sec" href="../handy/">App im Browser öffnen</a>
+<p>Danach liegt Werkpilot als App-Symbol auf dem Startbildschirm und startet im Vollbild wie eine normale App.</p></section>
+</main>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelector('main').insertBefore(document.getElementById('iphone'),document.getElementById('android'));}</script>
+</body></html>
